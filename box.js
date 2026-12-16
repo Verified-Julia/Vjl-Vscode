@@ -1,3 +1,6 @@
+// Copyright (c) 2026 Kamila Szewczyk
+// SPDX-License-Identifier: AGPL-3.0-only
+
 const crypto = require('crypto');
 const vscode = require('vscode');
 
