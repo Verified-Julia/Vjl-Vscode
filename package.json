@@ -1,0 +1,41 @@
+{
+  "name": "vjl",
+  "displayName": "VJL",
+  "description": "Julia and Lean language support with VJL contracts and proofs, through vjl-lsp",
+  "version": "0.1.0",
+  "publisher": "vjl",
+  "license": "AGPL-3.0-only",
+  "repository": { "type": "git", "url": "https://github.com/Verified-Julia/Vjl-Vscode.git" },
+  "engines": { "vscode": "^1.82.0" },
+  "categories": ["Programming Languages"],
+  "activationEvents": ["onLanguage:julia", "onLanguage:lean4"],
+  "main": "./extension.js",
+  "enabledApiProposals": ["editorInsets"],
+  "contributes": {
+    "taskDefinitions": [
+      { "type": "vjl", "required": ["task"], "properties": { "task": { "type": "string", "description": "The VJL task" } } }
+    ],
+    "commands": [
+      { "command": "vjl.setup", "title": "VJL: Set up (install Lean's packages and the language server)" },
+      { "command": "vjl.menu", "title": "VJL: Show actions" },
+      { "command": "vjl.evaluateInput", "title": "VJL: Evaluate an expression (the selection, or one you type)" },
+      { "command": "vjl.verifyFile", "title": "VJL: Verify this file" },
+      { "command": "vjl.checkFile", "title": "VJL: Check this proof" },
+      { "command": "vjl.showGeneratedFile", "title": "VJL: Show the generated Lean module" },
+      { "command": "vjl.insertCaseStubs", "title": "VJL: Add case stubs for the open goals" },
+      { "command": "vjl.showReport", "title": "VJL: Show the last verify or check report" },
+      { "command": "vjl.showLog", "title": "VJL: Show the server log" },
+      { "command": "vjl.restartServer", "title": "VJL: Restart the language server" }
+    ],
+    "configuration": {
+      "title": "VJL",
+      "properties": {
+        "vjl.server.path": { "type": "string", "default": "", "description": "Path to bin/vjl-lsp of a VJL checkout; empty uses bin/vjl-lsp of the open folder or a folder above it, else vjl-lsp on PATH." },
+        "vjl.juliaLanguageServer": { "type": ["array", "string", "boolean", "null"], "default": null, "description": "Command of the Julia language server; null runs LanguageServer.jl from lsp/julia-ls of the VJL checkout when installed, false runs none." },
+        "vjl.leanServer": { "type": ["array", "string", "boolean", "null"], "default": null, "description": "Command of the Lean server, run in the VJL checkout; null runs lake serve, false runs none." },
+        "vjl.typeHints": { "type": "boolean", "default": true, "description": "Show the inferred types of local variables as inlay hints." }
+      }
+    }
+  },
+  "dependencies": { "vscode-languageclient": "9.0.1" }
+}
